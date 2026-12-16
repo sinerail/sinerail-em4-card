@@ -1,0 +1,64 @@
+name: Validate HACS Plugin
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+
+jobs:
+  lint:
+    name: JS Syntax & HACS Manifest Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify ES Module JS syntax
+        run: node --check sinerail-em4-card.js
+
+      - name: Validate hacs.json schema & filename
+        run: |
+          node -e '
+            const fs = require("fs");
+            const manifest = JSON.parse(fs.readFileSync("hacs.json", "utf8"));
+            const allowed = new Set([
+              "name", "content_in_root", "zip_release", "filename",
+              "hide_default_branch", "country", "homeassistant",
+              "persistent_directory", "iot_class", "render_readme"
+            ]);
+            for (const key of Object.keys(manifest)) {
+              if (!allowed.has(key)) throw new Error("Disallowed hacs.json key: " + key);
+            }
+            if (!manifest.name || typeof manifest.name !== "string") {
+              throw new Error("Missing or invalid name in hacs.json");
+            }
+            if (!manifest.filename || !fs.existsSync(manifest.filename)) {
+              throw new Error("Referenced filename missing: " + manifest.filename);
+            }
+            const files = fs.readdirSync(".");
+            if (!files.includes(manifest.filename)) {
+              throw new Error("Exact case-sensitive filename mismatch: " + manifest.filename);
+            }
+            console.log("hacs.json validated:", manifest);
+          '
+
+  hacs:
+    name: HACS Official Validation
+    runs-on: ubuntu-latest
+    needs: lint
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run HACS validation action
+        uses: hacs/action@main
+        with:
+          category: plugin
