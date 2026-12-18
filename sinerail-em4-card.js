@@ -4,7 +4,7 @@
  * Version: 1.1.0
  */
 
-const CARD_VERSION = '1.1.1';
+const CARD_VERSION = '1.1.2';
 const PH_COL_DARK = ['#F59E0B', '#38BDF8', '#A855F7', '#94A3B8'];
 const PH_COL_LIGHT = ['#D97706', '#0284C7', '#7C3AED', '#64748B'];
 
@@ -1615,6 +1615,12 @@ class SineRailEm4Card extends HTMLElement {
     return map[u] || (u ? u + ' ' : '$');
   }
 
+  _fmtMoney(v, cur) {
+    if (!Number.isFinite(v)) return '—';
+    if (Math.abs(v) < 0.005) return `${cur}0.00`;
+    return `${v < 0 ? '-' : ''}${cur}${Math.abs(v).toFixed(2)}`;
+  }
+
   _updateEnergyPane(m, res) {
     this._$('lbl-eg-today').textContent = this._t('eng_today');
     this._$('lbl-eg-cycle').textContent = this._t('eng_cycle');
@@ -1640,18 +1646,20 @@ class SineRailEm4Card extends HTMLElement {
     const dNet = this._num(m.c_day_net), dImp = this._num(m.e_day_imp);
     const dOut = this._num(hasSol ? m.e_day_sol : m.e_day_exp);
     this._$('eg-tou').textContent = this._str(m.tou_now) || '—';
-    this._$('eg-d-net').textContent = Number.isFinite(dNet) ? `${cur}${dNet.toFixed(2)}` : '—';
+    this._$('eg-d-net').textContent = this._fmtMoney(dNet, cur);
+    this._$('eg-d-net').style.color = (Number.isFinite(dNet) && dNet < -0.005) ? 'var(--ok)' : 'var(--gold)';
     this._$('eg-d-imp').textContent = fmtNum(dImp, 3);
     this._$('eg-d-out').textContent = fmtNum(dOut, 3);
 
     const cNet = this._num(m.c_cyc_net), cImp = this._num(m.e_cyc_imp), cCost = this._num(m.c_cyc), cRev = this._num(m.c_cyc_rev);
     const cOut = this._num(hasSol ? m.e_cyc_sol : m.e_cyc_exp);
     this._$('eg-cur-b').textContent = curUnit;
-    this._$('eg-c-net').textContent = Number.isFinite(cNet) ? `${cur}${cNet.toFixed(2)}` : '—';
+    this._$('eg-c-net').textContent = this._fmtMoney(cNet, cur);
+    this._$('eg-c-net').style.color = (Number.isFinite(cNet) && cNet < -0.005) ? 'var(--ok)' : 'var(--gold)';
     this._$('eg-c-imp').textContent = fmtNum(cImp, 3);
-    this._$('eg-c-cost').textContent = Number.isFinite(cCost) ? `${cur}${cCost.toFixed(2)}` : '—';
+    this._$('eg-c-cost').textContent = this._fmtMoney(cCost, cur);
     this._$('eg-c-out').textContent = fmtNum(cOut, 3);
-    this._$('eg-c-rev').textContent = Number.isFinite(cRev) ? `${cur}${cRev.toFixed(2)}` : '—';
+    this._$('eg-c-rev').textContent = this._fmtMoney(cRev, cur);
 
     const yrImp = this._num(m.e_yr_imp);
     if (hasSol) {
@@ -1671,12 +1679,15 @@ class SineRailEm4Card extends HTMLElement {
     }
 
     const rate = this._num(m.rate_imp), tierPct = this._num(m.tier_pct);
-    const tierStr = this._str(m.tier_now) || 'Tier 1';
+    const tierStr = this._str(m.tier_now) || 'FLAT';
+    const isTiered = /^Tier\s+\d/i.test(tierStr) && Number.isFinite(tierPct);
     this._$('eg-tier-b').textContent = tierStr;
     this._$('eg-rate-val').innerHTML = Number.isFinite(rate) ? `${cur}${rate.toFixed(4)}<span class="kpi-unit">/kWh</span>` : '—';
-    const pctClamped = Number.isFinite(tierPct) ? Math.min(100, Math.max(0, tierPct)) : 0;
+    const pctClamped = isTiered ? Math.min(100, Math.max(0, tierPct)) : 0;
     this._$('eg-tier-fill').style.width = `${pctClamped.toFixed(1)}%`;
-    this._$('eg-tier-sub').textContent = `${tierStr} · ${pctClamped.toFixed(1)}% · ${this._str(m.tou_now) || '—'}`;
+    this._$('eg-tier-sub').textContent = isTiered
+      ? `${tierStr} · ${pctClamped.toFixed(1)}% · ${this._str(m.tou_now) || '—'}`
+      : `${tierStr} · ${this._str(m.tou_now) || '—'}`;
 
     for (let i = 0; i < 3; i++) {
       this._$('eg-ph' + i + '-k').textContent = this._chLabel(res.labels[i]);
@@ -1691,19 +1702,23 @@ class SineRailEm4Card extends HTMLElement {
   async _backfillEnergyHistory(m, hasSol) {
     const e1 = m.e_day_imp, e2 = hasSol ? m.e_day_sol : m.e_day_exp;
     const ids = [e1, e2].filter(Boolean);
-    const key = ids.join(',');
+    const nowD = new Date();
+    const dayTag = `${nowD.getFullYear()}-${nowD.getMonth() + 1}-${nowD.getDate()}`;
+    const key = `${ids.join(',')}|${dayTag}`;
     if (!ids.length || !this._hass?.callApi || this._engHistLoadedFor === key) return;
     this._engHistLoadedFor = key;
     try {
       const start = new Date(Date.now() - 7 * 86400 * 1000).toISOString();
-      const url = `history/period/${encodeURIComponent(start)}?filter_entity_id=${encodeURIComponent(key)}&minimal_response&no_attributes`;
+      const url = `history/period/${encodeURIComponent(start)}?filter_entity_id=${encodeURIComponent(ids.join(','))}&minimal_response&no_attributes`;
       const res = await this._hass.callApi('GET', url);
       if (!Array.isArray(res)) return;
       const byDay = {};
       const ingest = (series, field) => {
         if (!Array.isArray(series)) return;
         for (const pt of series) {
-          const ts = Date.parse(pt.lu ? pt.lu * 1000 : (pt.last_updated || pt.last_changed || 0)) || (pt.lu ? pt.lu * 1000 : 0);
+          const ts = typeof pt.lu === 'number' ? pt.lu * 1000
+            : (typeof pt.lc === 'number' ? pt.lc * 1000
+              : (Date.parse(pt.last_updated || pt.last_changed || '') || 0));
           const v = parseFloat(pt.s ?? pt.state);
           if (!ts || !Number.isFinite(v)) continue;
           const d = new Date(ts);
@@ -1733,7 +1748,7 @@ class SineRailEm4Card extends HTMLElement {
       const ti = Number.isFinite(todayImp) ? todayImp : 0;
       const to = Number.isFinite(todayOut) ? todayOut : 0;
       const idx = arr.findIndex(x => x.dk === todayDk);
-      if (idx >= 0) { arr[idx].imp = Math.max(arr[idx].imp, ti); arr[idx].out = Math.max(arr[idx].out, to); }
+      if (idx >= 0) { arr[idx] = { ...arr[idx], imp: ti, out: to }; }
       else arr.push({ dk: todayDk, lbl: todayLbl, imp: ti, out: to });
       arr = arr.slice(-7);
     }
