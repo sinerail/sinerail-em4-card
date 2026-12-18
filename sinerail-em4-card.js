@@ -4,7 +4,7 @@
  * Version: 1.1.0
  */
 
-const CARD_VERSION = '1.1.3';
+const CARD_VERSION = '1.1.4';
 const PH_COL_DARK = ['#F59E0B', '#38BDF8', '#A855F7', '#94A3B8'];
 const PH_COL_LIGHT = ['#D97706', '#0284C7', '#7C3AED', '#64748B'];
 
@@ -1174,6 +1174,14 @@ class SineRailEm4Card extends HTMLElement {
     this._$('alm-banner').addEventListener('click', () => {
       if ((this._config.view_mode || 'tabs') === 'tabs') this._switchView('alm');
     });
+    this._$('alm-pill').addEventListener('click', () => {
+      const mode = this._config.view_mode || 'tabs';
+      if (mode === 'combined') {
+        this._$('alerts-pane')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        this._fireMoreInfo(this._resolved?.map?.alarm_event || this._resolved?.map?.alm_outage);
+      }
+    });
     this._$('sc-btn-tot').addEventListener('click', () => this._setScopeMode('tot'));
     this._$('sc-btn-ph').addEventListener('click', () => this._setScopeMode('ph'));
     this._$('ev-card').addEventListener('click', () => this._fireMoreInfo(this._resolved?.map?.alarm_event));
@@ -1335,6 +1343,7 @@ class SineRailEm4Card extends HTMLElement {
       this._$('empty-box').textContent = this._t('no_dev');
       this._$('empty-box').style.display = 'block';
       this._$('cockpit-body').style.display = 'none';
+      this._$('energy-pane').classList.remove('show');
       this._$('alerts-pane').classList.remove('show');
       return;
     }
