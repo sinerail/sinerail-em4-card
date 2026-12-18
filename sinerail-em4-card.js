@@ -4,7 +4,7 @@
  * Version: 1.1.0
  */
 
-const CARD_VERSION = '1.1.2';
+const CARD_VERSION = '1.1.3';
 const PH_COL_DARK = ['#F59E0B', '#38BDF8', '#A855F7', '#94A3B8'];
 const PH_COL_LIGHT = ['#D97706', '#0284C7', '#7C3AED', '#64748B'];
 
@@ -328,23 +328,23 @@ const SUFFIX_RULES = [
   ['tier_now', 'sensor', ['current_tariff_tier', '_tier_now']],
   ['tou_now', 'sensor', ['current_tou_period', '_tou_now']],
   ['tier_pct', 'sensor', ['tariff_tier_progress', '_tier_pct']],
-  ['e_imp0', 'sensor', ['phase_a_energy_import', 'l1_main_energy_import', 'grid_main_energy_import', '_e_imp0']],
-  ['e_imp1', 'sensor', ['phase_b_energy_import', 'l2_main_energy_import', '_e_imp1']],
-  ['e_imp2', 'sensor', ['phase_c_energy_import', 'solar_pv_energy_import', '_e_imp2']],
-  ['u0', 'sensor', ['phase_a_voltage', 'l1_main_voltage', 'l1_voltage', 'grid_main_voltage', '_u0']],
-  ['i0', 'sensor', ['phase_a_current', 'l1_main_current', 'l1_current', 'grid_main_current', '_i0']],
-  ['p0', 'sensor', ['phase_a_power', 'l1_main_power', 'l1_power', 'grid_main_power', '_p0']],
-  ['pf0', 'sensor', ['phase_a_power_factor', 'l1_main_power_factor', 'l1_power_factor', 'grid_main_power_factor', '_pf0']],
-  ['u1', 'sensor', ['phase_b_voltage', 'l2_main_voltage', 'l2_voltage', '_u1']],
-  ['i1', 'sensor', ['phase_b_current', 'l2_main_current', 'l2_current', '_i1']],
-  ['p1', 'sensor', ['phase_b_power', 'l2_main_power', 'l2_power', '_p1']],
-  ['pf1', 'sensor', ['phase_b_power_factor', 'l2_main_power_factor', 'l2_power_factor', '_pf1']],
-  ['u2', 'sensor', ['phase_c_voltage', 'solar_pv_voltage', 'pv_voltage', '_u2']],
-  ['i2', 'sensor', ['phase_c_current', 'solar_pv_current', 'pv_current', '_i2']],
-  ['p2', 'sensor', ['phase_c_power', 'solar_pv_power', 'pv_power', '_p2']],
-  ['pf2', 'sensor', ['phase_c_power_factor', 'solar_pv_power_factor', 'pv_power_factor', '_pf2']],
-  ['i3', 'sensor', ['neutral_current', 'aux_evse_current', 'aux_load_current', '_i3']],
-  ['s3', 'sensor', ['neutral_apparent_power', 'aux_evse_apparent_power', 'aux_load_apparent_power', '_s3']],
+  ['e_imp0', 'sensor', ['phase_a_energy_import', 'main_l1_energy_import', 'l1_main_energy_import', 'grid_main_energy_import', '_e_imp0']],
+  ['e_imp1', 'sensor', ['phase_b_energy_import', 'main_l2_energy_import', 'l2_main_energy_import', 'solar_pv_energy_import', '_e_imp1']],
+  ['e_imp2', 'sensor', ['phase_c_energy_import', 'solar_pv_energy_import', 'ev_charger_energy_import', '_e_imp2']],
+  ['u0', 'sensor', ['phase_a_voltage', 'main_l1_voltage', 'l1_main_voltage', 'l1_voltage', 'grid_main_voltage', '_u0']],
+  ['i0', 'sensor', ['phase_a_current', 'main_l1_current', 'l1_main_current', 'l1_current', 'grid_main_current', '_i0']],
+  ['p0', 'sensor', ['phase_a_power', 'main_l1_power', 'l1_main_power', 'l1_power', 'grid_main_power', '_p0']],
+  ['pf0', 'sensor', ['phase_a_power_factor', 'main_l1_power_factor', 'l1_main_power_factor', 'l1_power_factor', 'grid_main_power_factor', '_pf0']],
+  ['u1', 'sensor', ['phase_b_voltage', 'main_l2_voltage', 'l2_main_voltage', 'l2_voltage', 'solar_pv_voltage', '_u1']],
+  ['i1', 'sensor', ['phase_b_current', 'main_l2_current', 'l2_main_current', 'l2_current', 'solar_pv_current', '_i1']],
+  ['p1', 'sensor', ['phase_b_power', 'main_l2_power', 'l2_main_power', 'l2_power', 'solar_pv_power', '_p1']],
+  ['pf1', 'sensor', ['phase_b_power_factor', 'main_l2_power_factor', 'l2_main_power_factor', 'l2_power_factor', 'solar_pv_power_factor', '_pf1']],
+  ['u2', 'sensor', ['phase_c_voltage', 'solar_pv_voltage', 'ev_charger_voltage', 'pv_voltage', '_u2']],
+  ['i2', 'sensor', ['phase_c_current', 'solar_pv_current', 'ev_charger_current', 'pv_current', '_i2']],
+  ['p2', 'sensor', ['phase_c_power', 'solar_pv_power', 'ev_charger_power', 'pv_power', '_p2']],
+  ['pf2', 'sensor', ['phase_c_power_factor', 'solar_pv_power_factor', 'ev_charger_power_factor', 'pv_power_factor', '_pf2']],
+  ['i3', 'sensor', ['neutral_current', 'aux_circuit_current', 'evse_heatpump_current', 'aux_evse_current', 'aux_load_current', '_i3']],
+  ['s3', 'sensor', ['neutral_apparent_power', 'aux_circuit_apparent_power', 'evse_heatpump_apparent_power', 'aux_evse_apparent_power', 'aux_load_apparent_power', '_s3']],
   ['uab', 'sensor', ['line_voltage_ab', 'l1_l2_voltage', '_uab']],
   ['ubc', 'sensor', ['line_voltage_bc', '_ubc']],
   ['uca', 'sensor', ['line_voltage_ca', '_uca']],
@@ -812,15 +812,17 @@ class SineRailEm4Card extends HTMLElement {
       if (overrides[slot]) map[slot] = overrides[slot];
     }
 
-    // Priority 2: Immutable unique_id suffix match via entity registry
+    // Priority 2: Immutable unique_id suffix + domain match via entity registry (prevents 'wiring' vs 'alm_wiring' collision!)
     if (Array.isArray(this._registryList) && this._registryList.length && targetDevId) {
       const devEntries = this._registryList.filter(e => e.device_id === targetDevId && !e.disabled_by);
       for (const entry of devEntries) {
         const uid = String(entry.unique_id || '');
-        for (const slot of UNIQUE_SLOTS) {
+        const eid = String(entry.entity_id || '');
+        if (!hass.states[eid]) continue;
+        for (const [slot, domain] of SUFFIX_RULES) {
           if (map[slot]) continue;
-          if (uid.endsWith('_' + slot) && hass.states[entry.entity_id]) {
-            map[slot] = entry.entity_id;
+          if (eid.startsWith(domain + '.') && uid.endsWith('_' + slot)) {
+            map[slot] = eid;
           }
         }
       }
@@ -838,15 +840,23 @@ class SineRailEm4Card extends HTMLElement {
       candidateIds = Object.keys(hass.states || {}).filter(id => id.includes('sinerail'));
     }
 
+    const used = new Set(Object.values(map));
     for (const [slot, domain, suffixes] of SUFFIX_RULES) {
       if (map[slot]) continue;
       const prefix = domain + '.';
-      const hit = candidateIds.find(id => {
-        if (!id.startsWith(prefix)) return false;
-        const body = id.slice(prefix.length);
-        return suffixes.some(sfx => body === sfx || body.endsWith(sfx) || body.endsWith('_' + sfx));
-      });
-      if (hit) map[slot] = hit;
+      let hit = null;
+      for (const sfx of suffixes) {
+        hit = candidateIds.find(id => {
+          if (used.has(id) || !id.startsWith(prefix)) return false;
+          const body = id.slice(prefix.length);
+          return body === sfx || body.endsWith(sfx) || body.endsWith('_' + sfx);
+        });
+        if (hit) break;
+      }
+      if (hit) {
+        map[slot] = hit;
+        used.add(hit);
+      }
     }
 
     const devName = (devObj?.name_by_user || devObj?.name || '').trim();
@@ -885,7 +895,12 @@ class SineRailEm4Card extends HTMLElement {
         if (!Array.isArray(series) || !series.length) continue;
         const eid = series[0].entity_id;
         byEntity[eid] = series
-          .map(pt => ({ t: Date.parse(pt.lu ? pt.lu * 1000 : (pt.last_updated || pt.last_changed || 0)) || (pt.lu ? pt.lu * 1000 : 0), v: parseFloat(pt.s ?? pt.state) }))
+          .map(pt => ({
+            t: typeof pt.lu === 'number' ? pt.lu * 1000
+              : (typeof pt.lc === 'number' ? pt.lc * 1000
+                : (Date.parse(pt.last_updated || pt.last_changed || '') || 0)),
+            v: parseFloat(pt.s ?? pt.state)
+          }))
           .filter(pt => Number.isFinite(pt.v) && pt.t > 0);
       }
 
@@ -1647,7 +1662,7 @@ class SineRailEm4Card extends HTMLElement {
     const dOut = this._num(hasSol ? m.e_day_sol : m.e_day_exp);
     this._$('eg-tou').textContent = this._str(m.tou_now) || '—';
     this._$('eg-d-net').textContent = this._fmtMoney(dNet, cur);
-    this._$('eg-d-net').style.color = (Number.isFinite(dNet) && dNet < -0.005) ? 'var(--ok)' : 'var(--gold)';
+    this._$('eg-d-net').style.color = (Number.isFinite(dNet) && dNet < -0.005) ? 'var(--status-ok)' : 'var(--accent-gold)';
     this._$('eg-d-imp').textContent = fmtNum(dImp, 3);
     this._$('eg-d-out').textContent = fmtNum(dOut, 3);
 
@@ -1655,7 +1670,7 @@ class SineRailEm4Card extends HTMLElement {
     const cOut = this._num(hasSol ? m.e_cyc_sol : m.e_cyc_exp);
     this._$('eg-cur-b').textContent = curUnit;
     this._$('eg-c-net').textContent = this._fmtMoney(cNet, cur);
-    this._$('eg-c-net').style.color = (Number.isFinite(cNet) && cNet < -0.005) ? 'var(--ok)' : 'var(--gold)';
+    this._$('eg-c-net').style.color = (Number.isFinite(cNet) && cNet < -0.005) ? 'var(--status-ok)' : 'var(--accent-gold)';
     this._$('eg-c-imp').textContent = fmtNum(cImp, 3);
     this._$('eg-c-cost').textContent = this._fmtMoney(cCost, cur);
     this._$('eg-c-out').textContent = fmtNum(cOut, 3);
