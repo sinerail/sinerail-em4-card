@@ -4,7 +4,7 @@
  * Version: 1.1.0
  */
 
-const CARD_VERSION = '1.1.4';
+const CARD_VERSION = '1.2.0';
 const PH_COL_DARK = ['#F59E0B', '#38BDF8', '#A855F7', '#94A3B8'];
 const PH_COL_LIGHT = ['#D97706', '#0284C7', '#7C3AED', '#64748B'];
 
@@ -15,6 +15,9 @@ const I18N = {
     eng_cost: 'Cost', eng_cred: 'Credit', eng_sol: 'Solar Yield', eng_self: 'Self-Use', eng_yr_imp: 'Year Import',
     eng_rate: 'Rate', eng_chart: '7-Day Energy History', eng_ch_e: 'Per-Circuit Cumulative Energy', eng_no_hist: 'Waiting for 7-day history...',
     ed_m_eng: 'Energy & Billing Only',
+    ed_m_tele: 'Telemetry Only', ed_m_compact: 'Compact Summary',
+    dem_t: '15-Min Demand & Peak Demand', dem_15m: '15-Min Demand', dem_pk_td: 'Today Peak', dem_pk_cy: 'Cycle Peak',
+    fw_upd: 'UPDATE',
     tot_pwr_scope: 'Total Power & Live Oscilloscope',
     sc_tot: 'Total', sc_ph: 'Per-Phase', load_bal: '3-Phase Load Balance',
     pf_freq: 'Power Factor & Grid Frequency', sys_pf: 'System PF', line_freq: 'Line Frequency',
@@ -50,6 +53,9 @@ const I18N = {
     eng_cost: 'Kosten', eng_cred: 'Vergütung', eng_sol: 'Solarertrag', eng_self: 'Eigenverbrauch', eng_yr_imp: 'Jahresbezug',
     eng_rate: 'Tarif', eng_chart: '7-Tage-Energieverlauf', eng_ch_e: 'Kumulierte Energie je Kreis', eng_no_hist: 'Warte auf 7-Tage-Historie...',
     ed_m_eng: 'Nur Energie & Kosten',
+    ed_m_tele: 'Nur Messwerte', ed_m_compact: 'Kompaktübersicht',
+    dem_t: '15-Min-Bedarf & Spitzenlast', dem_15m: '15-Min-Bedarf', dem_pk_td: 'Tages-Spitze', dem_pk_cy: 'Zyklus-Spitze',
+    fw_upd: 'UPDATE',
     tot_pwr_scope: 'Gesamtwirkleistung & Live-Oszilloskop',
     sc_tot: 'Gesamt', sc_ph: 'Je Phase', load_bal: 'Dreiphasen-Lastverteilung',
     pf_freq: 'Leistungsfaktor & Netzfrequenz', sys_pf: 'System-cos φ', line_freq: 'Netzfrequenz',
@@ -85,6 +91,9 @@ const I18N = {
     eng_cost: 'Coût', eng_cred: 'Crédit', eng_sol: 'Production solaire', eng_self: 'Autoconso.', eng_yr_imp: 'Soutirage annuel',
     eng_rate: 'Tarif', eng_chart: 'Historique énergie 7 jours', eng_ch_e: 'Énergie cumulée par circuit', eng_no_hist: 'En attente d’historique 7j...',
     ed_m_eng: 'Énergie & Facture uniquement',
+    ed_m_tele: 'Télémesure uniquement', ed_m_compact: 'Résumé compact',
+    dem_t: 'Demande 15 min & Pics', dem_15m: 'Demande 15 min', dem_pk_td: 'Pic du jour', dem_pk_cy: 'Pic du cycle',
+    fw_upd: 'MAJ',
     tot_pwr_scope: 'Puissance active totale & Oscilloscope',
     sc_tot: 'Total', sc_ph: 'Par phase', load_bal: 'Équilibrage des charges 3Φ',
     pf_freq: 'Facteur de puissance & Fréquence', sys_pf: 'cos φ système', line_freq: 'Fréquence réseau',
@@ -120,6 +129,9 @@ const I18N = {
     eng_cost: 'Coste', eng_cred: 'Compensación', eng_sol: 'Generación solar', eng_self: 'Autoconsumo', eng_yr_imp: 'Consumo anual',
     eng_rate: 'Precio', eng_chart: 'Historial de energía (7 días)', eng_ch_e: 'Energía acumulada por circuito', eng_no_hist: 'Esperando historial de 7 días...',
     ed_m_eng: 'Solo Energía y Factura',
+    ed_m_tele: 'Solo Telemetría', ed_m_compact: 'Resumen compacto',
+    dem_t: 'Demanda 15 min y Picos', dem_15m: 'Demanda 15 min', dem_pk_td: 'Pico hoy', dem_pk_cy: 'Pico ciclo',
+    fw_upd: 'ACT.',
     tot_pwr_scope: 'Potencia activa total y Osciloscopio',
     sc_tot: 'Total', sc_ph: 'Por fase', load_bal: 'Equilibrio de carga trifásica',
     pf_freq: 'Factor de potencia y Frecuencia', sys_pf: 'FP sistema', line_freq: 'Frecuencia de red',
@@ -155,6 +167,9 @@ const I18N = {
     eng_cost: '요금', eng_cred: '정산/절감', eng_sol: '태양광 발전', eng_self: '자가소비', eng_yr_imp: '연간 수전',
     eng_rate: '단가', eng_chart: '최근 7일 전력량 추이', eng_ch_e: '회로별 누적 전력량', eng_no_hist: '7일 이력 데이터 대기 중...',
     ed_m_eng: '전력량 · 요금만 표시',
+    ed_m_tele: '실시간 계측만 표시', ed_m_compact: '컴팩트 요약',
+    dem_t: '15분 수요전력 및 최대수요', dem_15m: '15분 수요전력', dem_pk_td: '오늘 최대', dem_pk_cy: '청구 최대',
+    fw_upd: '업데이트',
     tot_pwr_scope: '총 유효전력 및 실시간 파형',
     sc_tot: '합계', sc_ph: '각 상별', load_bal: '3상 부하 평형 비율',
     pf_freq: '역률 및 계통 주파수', sys_pf: '종합 역률', line_freq: '계통 주파수',
@@ -190,6 +205,9 @@ const I18N = {
     eng_cost: '電気代', eng_cred: '売電収入', eng_sol: '太陽光発電', eng_self: '自家消費率', eng_yr_imp: '年間買電',
     eng_rate: '現在単価', eng_chart: '過去7日間の電力量推移', eng_ch_e: '回路別積算電力量', eng_no_hist: '7日間履歴データ待機中...',
     ed_m_eng: '電力量・料金のみ',
+    ed_m_tele: 'リアルタイム計測のみ', ed_m_compact: 'コンパクト要約',
+    dem_t: '15分デマンドと最大需要', dem_15m: '15分デマンド', dem_pk_td: '本日最大', dem_pk_cy: '期間最大',
+    fw_upd: '更新',
     tot_pwr_scope: '合計有効電力 ＆ ライブ波形',
     sc_tot: '合計', sc_ph: '相別', load_bal: '三相負荷バランス',
     pf_freq: '力率 ＆ 系統周波数', sys_pf: '総合力率', line_freq: '系統周波数',
@@ -225,6 +243,9 @@ const I18N = {
     eng_cost: '购电费', eng_cred: '上网收益', eng_sol: '光伏发电', eng_self: '自发自用', eng_yr_imp: '本年购电',
     eng_rate: '当前电价', eng_chart: '近 7 日电量趋势（购电 / 上网·发电）', eng_ch_e: '分相 / 分路累计电度', eng_no_hist: '等待近 7 日历史数据...',
     ed_m_eng: '仅电量账单卡片',
+    ed_m_tele: '仅实时遥测', ed_m_compact: '精简概览模式',
+    dem_t: '15 分钟需量与最大需量', dem_15m: '15 分钟需量', dem_pk_td: '今日最大', dem_pk_cy: '本周期最大',
+    fw_upd: '有更新',
     tot_pwr_scope: '总有功功率与实时功率波形',
     sc_tot: '总功率', sc_ph: '分相', load_bal: '三相负载平衡占比',
     pf_freq: '功率因数与电网频率', sys_pf: '综合功率因数', line_freq: '电网频率',
@@ -260,6 +281,9 @@ const I18N = {
     eng_cost: '購電費', eng_cred: '售電收益', eng_sol: '太陽能發電', eng_self: '自發自用', eng_yr_imp: '本年購電',
     eng_rate: '目前電價', eng_chart: '近 7 日電量趨勢（購電 / 售電·發電）', eng_ch_e: '分相 / 分路累計電度', eng_no_hist: '等待近 7 日歷史資料...',
     ed_m_eng: '僅電量帳單卡片',
+    ed_m_tele: '僅即時遙測', ed_m_compact: '精簡概覽模式',
+    dem_t: '15 分鐘需量與最大需量', dem_15m: '15 分鐘需量', dem_pk_td: '今日最大', dem_pk_cy: '本週期最大',
+    fw_upd: '有更新',
     tot_pwr_scope: '總實功功率與即時波形',
     sc_tot: '總功率', sc_ph: '分相', load_bal: '三相負載平衡比例',
     pf_freq: '功率因數與電網頻率', sys_pf: '綜合功率因數', line_freq: '電網頻率',
@@ -328,6 +352,13 @@ const SUFFIX_RULES = [
   ['tier_now', 'sensor', ['current_tariff_tier', '_tier_now']],
   ['tou_now', 'sensor', ['current_tou_period', '_tou_now']],
   ['tier_pct', 'sensor', ['tariff_tier_progress', '_tier_pct']],
+  ['demand_15m', 'sensor', ['15_min_demand', '_demand_15m']],
+  ['peak_demand_today', 'sensor', ['today_peak_demand', '_peak_demand_today']],
+  ['peak_demand_cycle', 'sensor', ['cycle_peak_demand', '_peak_demand_cycle']],
+  ['ch0_cy_cost', 'sensor', ['phase_a_cycle_cost', 'main_l1_cycle_cost', 'l1_main_cycle_cost', 'grid_main_cycle_cost', '_ch0_cy_cost']],
+  ['ch1_cy_cost', 'sensor', ['phase_b_cycle_cost', 'main_l2_cycle_cost', 'l2_main_cycle_cost', 'solar_pv_cycle_cost', '_ch1_cy_cost']],
+  ['ch2_cy_cost', 'sensor', ['phase_c_cycle_cost', 'solar_pv_cycle_cost', 'ev_charger_cycle_cost', '_ch2_cy_cost']],
+  ['ch3_cy_cost', 'sensor', ['neutral_cycle_cost', 'aux_circuit_cycle_cost', 'evse_heatpump_cycle_cost', 'aux_load_cycle_cost', '_ch3_cy_cost']],
   ['e_imp0', 'sensor', ['phase_a_energy_import', 'main_l1_energy_import', 'l1_main_energy_import', 'grid_main_energy_import', '_e_imp0']],
   ['e_imp1', 'sensor', ['phase_b_energy_import', 'main_l2_energy_import', 'l2_main_energy_import', 'solar_pv_energy_import', '_e_imp1']],
   ['e_imp2', 'sensor', ['phase_c_energy_import', 'solar_pv_energy_import', 'ev_charger_energy_import', '_e_imp2']],
@@ -642,6 +673,15 @@ const CARD_STYLES = `
 @container (max-width:520px){.ch-e-grid{grid-template-columns:1fr}}
 .ch-e-cell{background:var(--bg-well);border:1px solid var(--border-hair);border-radius:8px;padding:9px 11px;cursor:pointer;transition:.15s}
 .ch-e-cell:hover{border-color:var(--accent-gold)}
+.compact-strip{display:none;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+@container (max-width:460px){.compact-strip{grid-template-columns:1fr}}
+.shell.mode-compact .g-main{display:none}
+.shell.mode-compact .scope-box{display:none}
+.shell.mode-compact .compact-strip{display:grid}
+.pill.upd{background:var(--imp-bg);color:var(--accent-gold);border-color:rgba(229,178,76,.35);cursor:pointer}
+.ch-e-grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@container (max-width:600px){.ch-e-grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ch-e-cost{font-size:11px;color:var(--accent-gold);margin-top:2px}
 `;
 
 class SineRailEm4Card extends HTMLElement {
@@ -675,7 +715,19 @@ class SineRailEm4Card extends HTMLElement {
   }
 
   setConfig(config) {
-    this._config = {
+    const aliasMap = {
+      full: 'tabs',
+      tabs: 'tabs',
+      combined: 'combined',
+      telemetry: 'telemetry_only',
+      telemetry_only: 'telemetry_only',
+      billing: 'energy_only',
+      energy_only: 'energy_only',
+      alerts: 'alerts_only',
+      alerts_only: 'alerts_only',
+      compact: 'compact'
+    };
+    const nextCfg = {
       show_header: true,
       show_alerts: true,
       compact: false,
@@ -684,10 +736,18 @@ class SineRailEm4Card extends HTMLElement {
       language: 'auto',
       ...config
     };
+    if (config && config.view && !config.view_mode && aliasMap[config.view]) {
+      nextCfg.view_mode = aliasMap[config.view];
+    } else if (aliasMap[nextCfg.view_mode]) {
+      nextCfg.view_mode = aliasMap[nextCfg.view_mode];
+    }
+    this._config = nextCfg;
     if (this._config.view_mode === 'alerts_only') {
       this._activeTab = 'alm';
     } else if (this._config.view_mode === 'energy_only') {
       this._activeTab = 'eng';
+    } else if (this._config.view_mode === 'telemetry_only' || this._config.view_mode === 'compact') {
+      this._activeTab = 'tele';
     }
     this._resolvedKey = '';
     this._lastSig = '';
@@ -698,8 +758,10 @@ class SineRailEm4Card extends HTMLElement {
   }
 
   getCardSize() {
-    if (this._config?.view_mode === 'alerts_only' || this._config?.view_mode === 'energy_only') return 5;
-    if (this._config?.view_mode === 'combined') return 13;
+    const vm = this._config?.view_mode;
+    if (vm === 'compact') return 4;
+    if (vm === 'alerts_only' || vm === 'energy_only' || vm === 'telemetry_only') return 5;
+    if (vm === 'combined') return 14;
     return this._config?.compact ? 6 : 8;
   }
 
@@ -985,6 +1047,7 @@ class SineRailEm4Card extends HTMLElement {
               <button type="button" class="vtab" id="vtab-eng"><span id="lbl-vtab-eng">Energy &amp; Billing</span></button>
               <button type="button" class="vtab" id="vtab-alm"><span id="lbl-vtab-alm">Alerts</span><span class="tab-cnt mono" id="vtab-cnt">0</span></button>
             </div>
+            <span class="pill upd mono" id="fw-upd-pill" style="display:none"><span id="fw-upd-t">UPDATE</span></span>
             <span class="pill ok" id="alm-pill" style="display:none"><span class="dot"></span><span id="alm-pill-t">ALL OK</span></span>
           </div>
         </div>
@@ -1049,6 +1112,12 @@ class SineRailEm4Card extends HTMLElement {
                 </div>
               </div>
             </div>
+          </div>
+
+          <div class="compact-strip" id="compact-strip">
+            <div class="ch-e-cell" id="cmp-dem-c"><div class="cm-k" id="lbl-cmp-dem">15-Min Demand</div><div class="kpi-val mono" style="font-size:16px;color:var(--accent-cyan)" id="cmp-dem-v">—</div></div>
+            <div class="ch-e-cell" id="cmp-bill-c"><div class="cm-k" id="lbl-cmp-bill">Today</div><div class="kpi-val mono" style="font-size:16px;color:var(--accent-gold)" id="cmp-bill-v">—</div></div>
+            <div class="ch-e-cell" id="cmp-rate-c"><div class="cm-k" id="lbl-cmp-rate">Rate</div><div class="kpi-val mono" style="font-size:16px" id="cmp-rate-v">—</div></div>
           </div>
 
           <div class="grid g-main">
@@ -1117,12 +1186,22 @@ class SineRailEm4Card extends HTMLElement {
             <div class="bar-box"><svg id="eg-bar-svg" class="bar-svg" viewBox="0 0 640 155" preserveAspectRatio="none"></svg></div>
           </div>
 
+          <div class="card" id="eg-dem-card" style="margin-bottom:12px;cursor:pointer">
+            <div class="card-h"><span class="card-t" id="lbl-eg-dem">15-Min Demand &amp; Peak Demand</span><span class="mono" style="font-size:11px;color:var(--text-muted)">kW</span></div>
+            <div class="ch-e-grid">
+              <div class="ch-e-cell"><div class="cm-k" id="lbl-eg-dem-now">15-Min Demand</div><div class="kpi-val mono" style="font-size:17px;color:var(--accent-cyan)" id="eg-dem-now">—</div></div>
+              <div class="ch-e-cell"><div class="cm-k" id="lbl-eg-dem-td">Today Peak</div><div class="kpi-val mono" style="font-size:17px;color:var(--accent-gold)" id="eg-dem-td">—</div></div>
+              <div class="ch-e-cell"><div class="cm-k" id="lbl-eg-dem-cy">Cycle Peak</div><div class="kpi-val mono" style="font-size:17px" id="eg-dem-cy">—</div></div>
+            </div>
+          </div>
+
           <div class="card">
             <div class="card-h"><span class="card-t" id="lbl-eg-che">Per-Circuit Cumulative Energy</span><span class="mono" style="font-size:11px;color:var(--text-muted)">kWh</span></div>
-            <div class="ch-e-grid">
-              <div class="ch-e-cell" id="eg-ph0"><div class="cm-k" id="eg-ph0-k">Phase A</div><div class="kpi-val mono" style="font-size:17px;color:var(--phase-a)" id="eg-ph0-v">—</div></div>
-              <div class="ch-e-cell" id="eg-ph1"><div class="cm-k" id="eg-ph1-k">Phase B</div><div class="kpi-val mono" style="font-size:17px;color:var(--phase-b)" id="eg-ph1-v">—</div></div>
-              <div class="ch-e-cell" id="eg-ph2"><div class="cm-k" id="eg-ph2-k">Phase C</div><div class="kpi-val mono" style="font-size:17px;color:var(--phase-c)" id="eg-ph2-v">—</div></div>
+            <div class="ch-e-grid" id="eg-ph-grid">
+              <div class="ch-e-cell" id="eg-ph0"><div class="cm-k" id="eg-ph0-k">Phase A</div><div class="kpi-val mono" style="font-size:17px;color:var(--phase-a)" id="eg-ph0-v">—</div><div class="ch-e-cost mono" id="eg-ph0-cost">—</div></div>
+              <div class="ch-e-cell" id="eg-ph1"><div class="cm-k" id="eg-ph1-k">Phase B</div><div class="kpi-val mono" style="font-size:17px;color:var(--phase-b)" id="eg-ph1-v">—</div><div class="ch-e-cost mono" id="eg-ph1-cost">—</div></div>
+              <div class="ch-e-cell" id="eg-ph2"><div class="cm-k" id="eg-ph2-k">Phase C</div><div class="kpi-val mono" style="font-size:17px;color:var(--phase-c)" id="eg-ph2-v">—</div><div class="ch-e-cost mono" id="eg-ph2-cost">—</div></div>
+              <div class="ch-e-cell" id="eg-ph3" style="display:none"><div class="cm-k" id="eg-ph3-k">Aux / Ch3</div><div class="kpi-val mono" style="font-size:17px;color:var(--phase-n)" id="eg-ph3-v">—</div><div class="ch-e-cost mono" id="eg-ph3-cost">—</div></div>
             </div>
           </div>
         </div>
@@ -1171,6 +1250,12 @@ class SineRailEm4Card extends HTMLElement {
     this._$('eg-ph0').addEventListener('click', () => this._fireMoreInfo(this._resolved?.map?.e_imp0));
     this._$('eg-ph1').addEventListener('click', () => this._fireMoreInfo(this._resolved?.map?.e_imp1));
     this._$('eg-ph2').addEventListener('click', () => this._fireMoreInfo(this._resolved?.map?.e_imp2));
+    this._$('eg-ph3').addEventListener('click', () => this._fireMoreInfo(this._resolved?.map?.ch3_cy_cost));
+    this._$('eg-dem-card').addEventListener('click', () => this._fireMoreInfo(this._resolved?.map?.demand_15m));
+    this._$('cmp-dem-c').addEventListener('click', () => this._fireMoreInfo(this._resolved?.map?.demand_15m));
+    this._$('cmp-bill-c').addEventListener('click', () => this._fireMoreInfo(this._resolved?.map?.c_day_net));
+    this._$('cmp-rate-c').addEventListener('click', () => this._fireMoreInfo(this._resolved?.map?.rate_imp));
+    this._$('fw-upd-pill').addEventListener('click', () => this._fireMoreInfo(this._updEntityId));
     this._$('alm-banner').addEventListener('click', () => {
       if ((this._config.view_mode || 'tabs') === 'tabs') this._switchView('alm');
     });
@@ -1224,6 +1309,7 @@ class SineRailEm4Card extends HTMLElement {
     this._$('hdr').style.display = this._config.show_header === false ? 'none' : 'flex';
 
     const mode = this._config.view_mode || 'tabs';
+    shell.classList.toggle('mode-compact', mode === 'compact');
     const tabsEl = this._$('view-tabs');
     const pillEl = this._$('alm-pill');
     const telePane = this._$('cockpit-body');
@@ -1247,6 +1333,12 @@ class SineRailEm4Card extends HTMLElement {
       telePane.style.display = 'block';
       engPane.classList.add('show', 'combined-sep');
       almPane.classList.add('show', 'combined-sep');
+    } else if (mode === 'telemetry_only' || mode === 'compact') {
+      tabsEl.style.display = 'none';
+      pillEl.style.display = 'inline-flex';
+      telePane.style.display = 'block';
+      engPane.classList.remove('show');
+      almPane.classList.remove('show');
     } else if (mode === 'energy_only') {
       tabsEl.style.display = 'none';
       pillEl.style.display = 'inline-flex';
@@ -1288,6 +1380,18 @@ class SineRailEm4Card extends HTMLElement {
     const st = this._hass?.states?.[eid];
     if (!st || st.state === 'unavailable' || st.state === 'unknown') return '';
     return String(st.state);
+  }
+
+  _findUpdateEntity(res) {
+    const devId = res?.device?.id;
+    const entReg = this._hass?.entities || {};
+    for (const [eid, meta] of Object.entries(entReg)) {
+      if (eid.startsWith('update.') && devId && meta?.device_id === devId) return eid;
+    }
+    for (const eid of Object.keys(this._hass?.states || {})) {
+      if (eid.startsWith('update.') && (eid.includes('sinerail') || eid.includes('em4')) && eid.includes('firmware')) return eid;
+    }
+    return '';
   }
 
   _update() {
@@ -1630,6 +1734,17 @@ class SineRailEm4Card extends HTMLElement {
     this._$('btn-rst-afe').disabled = !m.btn_afe_reset;
     this._$('btn-reboot').disabled = !m.btn_reboot;
 
+    const updEid = this._findUpdateEntity(res);
+    this._updEntityId = updEid;
+    const updSt = updEid ? this._hass?.states?.[updEid] : null;
+    if (updSt && updSt.state === 'on') {
+      const lv = updSt.attributes?.latest_version || '';
+      this._$('fw-upd-t').textContent = `${this._t('fw_upd')}${lv ? ' v' + lv : ''}`;
+      this._$('fw-upd-pill').style.display = 'inline-flex';
+    } else {
+      this._$('fw-upd-pill').style.display = 'none';
+    }
+
     this._updateEnergyPane(m, res);
   }
 
@@ -1713,10 +1828,38 @@ class SineRailEm4Card extends HTMLElement {
       ? `${tierStr} · ${pctClamped.toFixed(1)}% · ${this._str(m.tou_now) || '—'}`
       : `${tierStr} · ${this._str(m.tou_now) || '—'}`;
 
+    this._$('lbl-eg-dem').textContent = this._t('dem_t');
+    this._$('lbl-eg-dem-now').textContent = this._t('dem_15m');
+    this._$('lbl-eg-dem-td').textContent = this._t('dem_pk_td');
+    this._$('lbl-eg-dem-cy').textContent = this._t('dem_pk_cy');
+    this._$('lbl-cmp-dem').textContent = this._t('dem_15m');
+    this._$('lbl-cmp-bill').textContent = this._t('eng_today');
+    this._$('lbl-cmp-rate').textContent = this._t('eng_rate');
+
+    const demNow = this._num(m.demand_15m), demTd = this._num(m.peak_demand_today), demCy = this._num(m.peak_demand_cycle);
+    this._$('eg-dem-now').textContent = Number.isFinite(demNow) ? `${demNow.toFixed(3)} kW` : '—';
+    this._$('eg-dem-td').textContent = Number.isFinite(demTd) ? `${demTd.toFixed(3)} kW` : '—';
+    this._$('eg-dem-cy').textContent = Number.isFinite(demCy) ? `${demCy.toFixed(3)} kW` : '—';
+    this._$('cmp-dem-v').textContent = Number.isFinite(demNow) ? `${demNow.toFixed(2)} kW` : '—';
+    this._$('cmp-bill-v').textContent = this._fmtMoney(dNet, cur);
+    this._$('cmp-rate-v').textContent = Number.isFinite(rate) ? `${cur}${rate.toFixed(3)}` : '—';
+
     for (let i = 0; i < 3; i++) {
       this._$('eg-ph' + i + '-k').textContent = this._chLabel(res.labels[i]);
       const v = this._num(m['e_imp' + i]);
       this._$('eg-ph' + i + '-v').textContent = Number.isFinite(v) ? `${v.toFixed(2)} kWh` : '—';
+      const cc = this._num(m['ch' + i + '_cy_cost']);
+      this._$('eg-ph' + i + '-cost').textContent = Number.isFinite(cc) ? this._fmtMoney(cc, cur) : '—';
+    }
+    const showCh3 = Boolean(m.ch3_cy_cost);
+    this._$('eg-ph3').style.display = showCh3 ? 'block' : 'none';
+    this._$('eg-ph-grid').classList.toggle('four', showCh3);
+    if (showCh3) {
+      this._$('eg-ph3-k').textContent = this._chLabel(res.labels[3] || 'Aux / Ch3');
+      const v3 = this._num(m.i3);
+      this._$('eg-ph3-v').textContent = Number.isFinite(v3) ? `${v3.toFixed(2)} A` : '—';
+      const cc3 = this._num(m.ch3_cy_cost);
+      this._$('eg-ph3-cost').textContent = Number.isFinite(cc3) ? this._fmtMoney(cc3, cur) : '—';
     }
 
     this._backfillEnergyHistory(m, hasSol);
@@ -2057,8 +2200,10 @@ class SineRailEm4CardEditor extends HTMLElement {
     const modeOpts = [
       ['tabs', this._t('ed_m_tabs')],
       ['combined', this._t('ed_m_comb')],
+      ['telemetry_only', this._t('ed_m_tele')],
       ['energy_only', this._t('ed_m_eng')],
-      ['alerts_only', this._t('ed_m_alm')]
+      ['alerts_only', this._t('ed_m_alm')],
+      ['compact', this._t('ed_m_compact')]
     ].map(([v, l]) => `<option value="${v}"${(this._config.view_mode || 'tabs') === v ? ' selected' : ''}>${escHtml(l)}</option>`).join('');
 
     const langOpts = [

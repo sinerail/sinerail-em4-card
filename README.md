@@ -20,7 +20,18 @@ Official zero-dependency Lovelace card for the **SineRail EM4-PoE** DIN35 3-Phas
 - **Live Power Oscilloscope**: Real-time rolling power waveform with `Total` (bidirectional Import/Export fill) and `Per-Phase` views, automatic 10-minute History API backfill on load, true elapsed time-span axis ticks (`-10m`, `-5m`, `-60s`, `LIVE`), and a 3-phase load balance bar.
 - **IEC Vector Phasor Analyzer**: CCW positive-sequence phasor diagram (`Ua=0°`, `Ub=-120°`, `Uc=+120°`), CW lagging current vectors (`arccos(|PF|)`, automatically flipped 180° during solar export), phase-loss dimming, 3-phase voltage unbalance %, and line-to-line voltages (`UAB` / `UBC` / `UCA`).
 - **7-Point Electrical Alert Center**: Built-in `Telemetry | Alerts` header tabs (or `combined` / `alerts_only` layouts) covering all 7 on-board Core-1 monitors (`Grid Outage`, `Phase Loss`, `Voltage Out of Range`, `Unbalance / Neutral High`, `Overload`, `Wiring / Sense Fault`, `Device AFE Fault`), latest `electrical_alarm_event` details, hardware diagnostics, and one-click remote maintenance (`Clear Energy`, `Reset AFE`, `Reboot Meter`).
+- **15-Min Demand & Per-Channel Cost**: Displays 15-minute sliding-window demand, today & cycle peak demand (`kW`), per-circuit cycle cost, and a clickable header firmware update pill when HA detects an available EM4-PoE OTA update.
 - **Adaptive Light / Dark & Multi-Language**: Automatically follows Home Assistant's Light/Dark theme (`hass.themes.darkMode` + native HA CSS tokens) and interface language (`en` default, `zh-CN`, `zh-TW`, `de`, `fr`, `es`, `ko`, `ja`). Full support for HA `sections` (`getGridOptions`) and `panel` full-width views.
+
+## Official Automation Blueprints
+
+One-click import ready-to-use automations for your SineRail EM4-PoE:
+
+| Blueprint | Purpose | Import |
+| --- | --- | --- |
+| **Critical Electrical Alerts** | Instant mobile push on grid outage, phase loss, voltage alarm, overload, or wiring/AFE fault | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsinerail%2Fsinerail-em4-card%2Fblob%2Fmain%2Fblueprints%2Fem4_critical_electrical_alerts.yaml) |
+| **Solar Surplus Load Control** | Auto-enable EVSE / water heater when solar export exceeds threshold and turn off on grid import | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsinerail%2Fsinerail-em4-card%2Fblob%2Fmain%2Fblueprints%2Fem4_solar_surplus_load_control.yaml) |
+| **Monthly Billing Summary** | Scheduled cycle summary notification with import kWh, export/solar, net bill & peak demand | [![Import](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2Fsinerail%2Fsinerail-em4-card%2Fblob%2Fmain%2Fblueprints%2Fem4_monthly_billing_summary.yaml) |
 
 ## Installation
 
@@ -84,7 +95,7 @@ compact: false
 | `device_id` | `string` | Auto | Home Assistant device ID of the target SineRail EM4-PoE meter. |
 | `title` | `string` | Device name | Custom card header title. |
 | `theme` | `string` | `auto` | Color theme: `auto` (follows HA Light/Dark), `light`, or `dark`. |
-| `view_mode` | `string` | `tabs` | Layout mode: `tabs` (`Telemetry \| Alerts`), `combined` (stacked), or `alerts_only`. |
+| `view_mode` | `string` | `tabs` | Layout mode (alias `view`): `tabs`, `combined`, `telemetry_only` (`telemetry`), `energy_only` (`billing`), `alerts_only` (`alerts`), or `compact`. |
 | `language` | `string` | `auto` | UI language: `auto` (follows `hass.language`) or explicit locale code. |
 | `show_header` | `boolean` | `true` | Show the top brand header and view switcher. |
 | `show_alerts` | `boolean` | `true` | Show the emergency alert banner on the Telemetry view when alarms trigger. |

@@ -1,0 +1,66 @@
+blueprint:
+  name: SineRail EM4-PoE — Critical Electrical Alerts
+  description: >
+    Send instant mobile notifications when your SineRail EM4-PoE detects a PoE-monitored
+    grid outage, phase loss, voltage out-of-range, overload, or wiring/AFE fault.
+  domain: automation
+  source_url: https://github.com/sinerail/sinerail-em4-card/blob/main/blueprints/em4_critical_electrical_alerts.yaml
+  input:
+    alarm_event_entity:
+      name: EM4 Electrical Alarm Event Entity
+      description: Native event entity published by your SineRail EM4-PoE (e.g., event.sinerail_em4_xxxx_electrical_alarm_event).
+      selector:
+        entity:
+          filter:
+            domain: event
+    notify_service:
+      name: Notification Service
+      description: Target notify service (e.g., notify.mobile_app_iphone).
+      default: notify.notify
+      selector:
+        text: {}
+    notify_on_recovery:
+      name: Notify on Power Restored / Alarm Cleared
+      default: true
+      selector:
+        boolean: {}
+    title_prefix:
+      name: Notification Title Prefix
+      default: "⚡ EM4-PoE Alert"
+      selector:
+        text: {}
+
+mode: queued
+max: 10
+
+variables:
+  notify_on_recovery: !input notify_on_recovery
+  title_prefix: !input title_prefix
+
+trigger:
+  - platform: state
+    entity_id: !input alarm_event_entity
+
+condition:
+  - condition: template
+    value_template: >
+      {% set ev = state_attr(trigger.entity_id, 'event_type') | default('') %}
+      {{ ev != '' and (notify_on_recovery or ev not in ['power_restored', 'alarm_cleared']) }}
+
+action:
+  - variables:
+      ev_type: "{{ state_attr(trigger.entity_id, 'event_type') | default('unknown') }}"
+      sev: "{{ state_attr(trigger.entity_id, 'severity') | default('WARN') }}"
+      ch: "{{ state_attr(trigger.entity_id, 'channel') | default(-1) }}"
+      val: "{{ state_attr(trigger.entity_id, 'value') | default('') }}"
+      msg: "{{ state_attr(trigger.entity_id, 'message') | default('Electrical state changed.') }}"
+  - service: !input notify_service
+    data:
+      title: "{{ title_prefix }} [{{ sev }}]: {{ ev_type }}"
+      message: >
+        {{ msg }}
+        {% if ch | int >= 0 %}(Channel CH{{ ch }}, Value: {{ val }}){% elif val != '' %}(Value: {{ val }}){% endif %}
+      data:
+        tag: "sinerail_em4_alarm_{{ ev_type }}"
+        push:
+          interruption-level: "{% if sev == 'CRIT' %}critical{% else %}time-sensitive{% endif %}"

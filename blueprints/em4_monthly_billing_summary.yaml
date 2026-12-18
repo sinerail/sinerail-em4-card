@@ -1,0 +1,87 @@
+blueprint:
+  name: SineRail EM4-PoE — Monthly Billing Summary
+  description: >
+    Send a structured energy & electricity bill summary notification on your chosen
+    billing cycle day (import kWh, export/solar kWh, net bill, peak demand, and self-consumption).
+  domain: automation
+  source_url: https://github.com/sinerail/sinerail-em4-card/blob/main/blueprints/em4_monthly_billing_summary.yaml
+  input:
+    cycle_import_entity:
+      name: Billing Cycle Import Sensor (kWh)
+      selector:
+        entity:
+          filter:
+            domain: sensor
+            device_class: energy
+    cycle_net_bill_entity:
+      name: Billing Cycle Net Bill Sensor
+      selector:
+        entity:
+          filter:
+            domain: sensor
+            device_class: monetary
+    cycle_peak_demand_entity:
+      name: Cycle Peak Demand Sensor (kW, optional)
+      default: ""
+      selector:
+        entity:
+          filter:
+            domain: sensor
+            device_class: power
+    cycle_export_entity:
+      name: Billing Cycle Export / Solar Sensor (kWh, optional)
+      default: ""
+      selector:
+        entity:
+          filter:
+            domain: sensor
+            device_class: energy
+    billing_day:
+      name: Day of Month to Send Summary (1–28)
+      default: 1
+      selector:
+        number:
+          min: 1
+          max: 28
+          step: 1
+    send_time:
+      name: Time of Day
+      default: "08:30:00"
+      selector:
+        time: {}
+    notify_service:
+      name: Notification Service
+      default: notify.notify
+      selector:
+        text: {}
+
+mode: single
+
+variables:
+  billing_day: !input billing_day
+  imp_ent: !input cycle_import_entity
+  bill_ent: !input cycle_net_bill_entity
+  exp_ent: !input cycle_export_entity
+  pk_ent: !input cycle_peak_demand_entity
+
+trigger:
+  - platform: time
+    at: !input send_time
+
+condition:
+  - condition: template
+    value_template: "{{ now().day == (billing_day | int) }}"
+
+action:
+  - variables:
+      imp_kwh: "{{ states(imp_ent) | default('—') }}"
+      net_bill: "{{ states(bill_ent) | default('—') }}"
+      bill_unit: "{{ state_attr(bill_ent, 'unit_of_measurement') | default('') }}"
+  - service: !input notify_service
+    data:
+      title: "SineRail EM4-PoE — Billing Cycle Summary"
+      message: >
+        Import: {{ imp_kwh }} kWh
+        {% if exp_ent %} · Export/Solar: {{ states(exp_ent) | default('—') }} kWh{% endif %}
+        · Net Bill: {{ net_bill }} {{ bill_unit }}
+        {% if pk_ent %} · Peak Demand: {{ states(pk_ent) | default('—') }} kW{% endif %}

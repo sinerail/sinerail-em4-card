@@ -1,0 +1,102 @@
+blueprint:
+  name: SineRail EM4-PoE — Solar Surplus Load Control
+  description: >
+    Automatically turn ON an EV charger, water heater, or relay when solar export
+    (negative EM4 Total Active Power) exceeds a threshold, and turn it OFF when grid
+    import returns.
+  domain: automation
+  source_url: https://github.com/sinerail/sinerail-em4-card/blob/main/blueprints/em4_solar_surplus_load_control.yaml
+  input:
+    total_power_entity:
+      name: EM4 Total Active Power Sensor (W)
+      description: Negative values indicate exporting surplus solar energy to the grid.
+      selector:
+        entity:
+          filter:
+            domain: sensor
+            device_class: power
+    target_switch:
+      name: Target Load Switch / EVSE Enable
+      selector:
+        entity:
+          filter:
+            domain:
+              - switch
+              - input_boolean
+    export_start_w:
+      name: Export Surplus Threshold to Turn ON (W)
+      description: Positive number in Watts (e.g., 1500 triggers when Total Active Power < -1500 W).
+      default: 1500
+      selector:
+        number:
+          min: 100
+          max: 20000
+          step: 50
+          unit_of_measurement: W
+    start_delay_min:
+      name: Turn ON Stabilization Delay (minutes)
+      default: 3
+      selector:
+        number:
+          min: 1
+          max: 30
+          unit_of_measurement: min
+    import_stop_w:
+      name: Grid Import Threshold to Turn OFF (W)
+      default: 300
+      selector:
+        number:
+          min: 0
+          max: 10000
+          step: 50
+          unit_of_measurement: W
+    stop_delay_min:
+      name: Turn OFF Stabilization Delay (minutes)
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 30
+          unit_of_measurement: min
+
+mode: single
+
+trigger_variables:
+  power_ent: !input total_power_entity
+  export_start_w: !input export_start_w
+  import_stop_w: !input import_stop_w
+
+trigger:
+  - id: start_load
+    platform: template
+    value_template: "{{ states(power_ent) | float(0) < (0 - (export_start_w | float)) }}"
+    for:
+      minutes: !input start_delay_min
+  - id: stop_load
+    platform: template
+    value_template: "{{ states(power_ent) | float(0) > (import_stop_w | float) }}"
+    for:
+      minutes: !input stop_delay_min
+
+action:
+  - choose:
+      - conditions:
+          - condition: trigger
+            id: start_load
+          - condition: state
+            entity_id: !input target_switch
+            state: "off"
+        sequence:
+          - service: homeassistant.turn_on
+            target:
+              entity_id: !input target_switch
+      - conditions:
+          - condition: trigger
+            id: stop_load
+          - condition: state
+            entity_id: !input target_switch
+            state: "on"
+        sequence:
+          - service: homeassistant.turn_off
+            target:
+              entity_id: !input target_switch
