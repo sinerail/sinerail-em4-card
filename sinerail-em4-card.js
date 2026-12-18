@@ -4,7 +4,7 @@
  * Version: 1.1.0
  */
 
-const CARD_VERSION = '1.1.0';
+const CARD_VERSION = '1.1.1';
 const PH_COL_DARK = ['#F59E0B', '#38BDF8', '#A855F7', '#94A3B8'];
 const PH_COL_LIGHT = ['#D97706', '#0284C7', '#7C3AED', '#64748B'];
 
@@ -37,7 +37,7 @@ const I18N = {
     ed_dev: 'SineRail EM4-PoE Device', ed_auto: 'Auto-detect first SineRail EM4-PoE',
     ed_title: 'Custom Header Title (optional)',
     ed_theme: 'Color Theme', ed_th_auto: 'Follow Home Assistant (Recommended)', ed_th_light: 'Light', ed_th_dark: 'Dark',
-    ed_mode: 'View Layout', ed_m_tabs: 'Tabs: Telemetry | Alerts (Default)', ed_m_comb: 'Combined: Telemetry + Alerts', ed_m_alm: 'Alerts Only',
+    ed_mode: 'View Layout', ed_m_tabs: 'Tabs: Telemetry | Energy & Billing | Alerts (Default)', ed_m_comb: 'Combined: Telemetry + Energy + Alerts', ed_m_alm: 'Alerts Only',
     ed_lang: 'Language', ed_lang_auto: 'Follow Home Assistant',
     ed_hdr: 'Show Card Header', ed_alm: 'Show Telemetry Alarm Banner', ed_cmp: 'Compact Padding',
     ph_a: 'Phase A', ph_b: 'Phase B', ph_c: 'Phase C', ph_n: 'Neutral',
@@ -72,7 +72,7 @@ const I18N = {
     ed_dev: 'SineRail EM4-PoE Gerät', ed_auto: 'Automatisch erstes SineRail-Gerät',
     ed_title: 'Benutzerdefinierter Titel (optional)',
     ed_theme: 'Farbschema', ed_th_auto: 'Home Assistant folgen (Empfohlen)', ed_th_light: 'Hell', ed_th_dark: 'Dunkel',
-    ed_mode: 'Ansichtsmodus', ed_m_tabs: 'Tabs: Messwerte | Alarme (Standard)', ed_m_comb: 'Kombiniert: Messwerte + Alarme', ed_m_alm: 'Nur Alarme',
+    ed_mode: 'Ansichtsmodus', ed_m_tabs: 'Tabs: Messwerte | Energie & Tarif | Alarme (Standard)', ed_m_comb: 'Kombiniert: Messwerte + Energie + Alarme', ed_m_alm: 'Nur Alarme',
     ed_lang: 'Sprache', ed_lang_auto: 'Home Assistant folgen',
     ed_hdr: 'Kopfzeile anzeigen', ed_alm: 'Alarm-Banner anzeigen', ed_cmp: 'Kompaktes Layout',
     ph_a: 'Phase A', ph_b: 'Phase B', ph_c: 'Phase C', ph_n: 'Neutralleiter',
@@ -107,7 +107,7 @@ const I18N = {
     ed_dev: 'Appareil SineRail EM4-PoE', ed_auto: 'Détection auto du 1er SineRail',
     ed_title: 'Titre personnalisé (optionnel)',
     ed_theme: 'Thème', ed_th_auto: 'Suivre Home Assistant (Recommandé)', ed_th_light: 'Clair', ed_th_dark: 'Sombre',
-    ed_mode: 'Disposition', ed_m_tabs: 'Onglets : Télémesure | Alertes', ed_m_comb: 'Combiné : Télémesure + Alertes', ed_m_alm: 'Alertes uniquement',
+    ed_mode: 'Disposition', ed_m_tabs: 'Onglets : Télémesure | Énergie & Facture | Alertes', ed_m_comb: 'Combiné : Télémesure + Énergie + Alertes', ed_m_alm: 'Alertes uniquement',
     ed_lang: 'Langue', ed_lang_auto: 'Suivre Home Assistant',
     ed_hdr: 'Afficher l’en-tête', ed_alm: 'Afficher le bandeau d’alarme', ed_cmp: 'Mode compact',
     ph_a: 'Phase A', ph_b: 'Phase B', ph_c: 'Phase C', ph_n: 'Neutre',
@@ -142,7 +142,7 @@ const I18N = {
     ed_dev: 'Dispositivo SineRail EM4-PoE', ed_auto: 'Autodetectar primer SineRail',
     ed_title: 'Título personalizado (opcional)',
     ed_theme: 'Tema visual', ed_th_auto: 'Seguir Home Assistant (Recomendado)', ed_th_light: 'Claro', ed_th_dark: 'Oscuro',
-    ed_mode: 'Modo de vista', ed_m_tabs: 'Pestañas: Telemetría | Alertas', ed_m_comb: 'Combinado: Todo en uno', ed_m_alm: 'Solo Alertas',
+    ed_mode: 'Modo de vista', ed_m_tabs: 'Pestañas: Telemetría | Energía y Factura | Alertas', ed_m_comb: 'Combinado: Telemetría + Energía + Alertas', ed_m_alm: 'Solo Alertas',
     ed_lang: 'Idioma', ed_lang_auto: 'Seguir Home Assistant',
     ed_hdr: 'Mostrar cabecera', ed_alm: 'Mostrar aviso de alarma', ed_cmp: 'Modo compacto',
     ph_a: 'Fase A', ph_b: 'Fase B', ph_c: 'Fase C', ph_n: 'Neutro',
@@ -177,7 +177,7 @@ const I18N = {
     ed_dev: 'SineRail EM4-PoE 장치', ed_auto: '첫 번째 SineRail 장치 자동 감지',
     ed_title: '사용자 지정 제목 (선택)',
     ed_theme: '테마', ed_th_auto: 'Home Assistant 설정 따르기 (권장)', ed_th_light: '라이트', ed_th_dark: '다크',
-    ed_mode: '화면 구성', ed_m_tabs: '탭 전환: 실시간 계측 | 경보 센터', ed_m_comb: '통합 보기: 계측 + 경보 동시 표시', ed_m_alm: '경보 센터만 표시',
+    ed_mode: '화면 구성', ed_m_tabs: '탭 전환: 계측 | 전력·요금 | 경보 센터', ed_m_comb: '통합 보기: 계측 + 전력·요금 + 경보', ed_m_alm: '경보 센터만 표시',
     ed_lang: '언어', ed_lang_auto: 'Home Assistant 언어 따르기',
     ed_hdr: '헤더 표시', ed_alm: '경보 배너 표시', ed_cmp: '컴팩트 여백',
     ph_a: 'A상', ph_b: 'B상', ph_c: 'C상', ph_n: '중성선',
@@ -212,7 +212,7 @@ const I18N = {
     ed_dev: 'SineRail EM4-PoE デバイス', ed_auto: '最初の SineRail デバイスを自動検出',
     ed_title: 'カスタムタイトル (任意)',
     ed_theme: 'テーマ', ed_th_auto: 'Home Assistant に従う (推奨)', ed_th_light: 'ライト', ed_th_dark: 'ダーク',
-    ed_mode: 'レイアウト', ed_m_tabs: 'タブ切替: 計測 | アラーム', ed_m_comb: '同時表示: 計測 + アラーム', ed_m_alm: 'アラームのみ',
+    ed_mode: 'レイアウト', ed_m_tabs: 'タブ切替: 計測 | 電力量・料金 | アラーム', ed_m_comb: '同時表示: 計測 + 電力量 + アラーム', ed_m_alm: 'アラームのみ',
     ed_lang: '言語', ed_lang_auto: 'Home Assistant に従う',
     ed_hdr: 'ヘッダーを表示', ed_alm: 'アラームバナーを表示', ed_cmp: 'コンパクト余白',
     ph_a: 'A相', ph_b: 'B相', ph_c: 'C相', ph_n: '中性線',
@@ -247,7 +247,7 @@ const I18N = {
     ed_dev: 'SineRail EM4-PoE 设备', ed_auto: '自动匹配首台 SineRail EM4-PoE',
     ed_title: '自定义标题（可选）',
     ed_theme: '配色主题', ed_th_auto: '自动跟随 Home Assistant（推荐）', ed_th_light: '浅色主题', ed_th_dark: '深色黑金主题',
-    ed_mode: '展示模式', ed_m_tabs: '页签切换：实时遥测 | 告警中心（默认）', ed_m_comb: '同屏展示：遥测 + 告警中心', ed_m_alm: '仅告警中心卡片',
+    ed_mode: '展示模式', ed_m_tabs: '页签切换：实时遥测 | 电量账单 | 告警中心（默认）', ed_m_comb: '同屏展示：遥测 + 电量账单 + 告警中心', ed_m_alm: '仅告警中心卡片',
     ed_lang: '显示语言', ed_lang_auto: '自动跟随 Home Assistant',
     ed_hdr: '显示卡片顶栏', ed_alm: '在遥测页显示紧急告警横幅', ed_cmp: '紧凑边距模式',
     ph_a: 'A 相', ph_b: 'B 相', ph_c: 'C 相', ph_n: '零线',
@@ -282,7 +282,7 @@ const I18N = {
     ed_dev: 'SineRail EM4-PoE 裝置', ed_auto: '自動配對首台 SineRail EM4-PoE',
     ed_title: '自訂標題（選填）',
     ed_theme: '配色主題', ed_th_auto: '自動跟隨 Home Assistant（推薦）', ed_th_light: '淺色主題', ed_th_dark: '深色黑金主題',
-    ed_mode: '顯示模式', ed_m_tabs: '分頁切換：即時遙測 | 告警中心（預設）', ed_m_comb: '同頁顯示：遙測 + 告警中心', ed_m_alm: '僅告警中心卡片',
+    ed_mode: '顯示模式', ed_m_tabs: '分頁切換：即時遙測 | 電量帳單 | 告警中心（預設）', ed_m_comb: '同頁顯示：遙測 + 電量帳單 + 告警中心', ed_m_alm: '僅告警中心卡片',
     ed_lang: '顯示語言', ed_lang_auto: '自動跟隨 Home Assistant',
     ed_hdr: '顯示卡片頂欄', ed_alm: '於遙測頁顯示緊急告警橫幅', ed_cmp: '精簡邊距模式',
     ph_a: 'A 相', ph_b: 'B 相', ph_c: 'C 相', ph_n: '中性線',
@@ -698,8 +698,8 @@ class SineRailEm4Card extends HTMLElement {
   }
 
   getCardSize() {
-    if (this._config?.view_mode === 'alerts_only') return 5;
-    if (this._config?.view_mode === 'combined') return 11;
+    if (this._config?.view_mode === 'alerts_only' || this._config?.view_mode === 'energy_only') return 5;
+    if (this._config?.view_mode === 'combined') return 13;
     return this._config?.compact ? 6 : 8;
   }
 
@@ -1658,7 +1658,9 @@ class SineRailEm4Card extends HTMLElement {
       const cycSol = this._num(m.e_cyc_sol), pSol = this._num(m.p_sol), selfPct = this._num(m.self_pct);
       this._$('eg-sol-b').textContent = 'SOLAR PV';
       this._$('eg-sol-val').innerHTML = `${fmtNum(cycSol, 2)} <span class="kpi-unit">kWh</span>`;
-      this._$('eg-sol-s1').textContent = `${this._t('eng_sol')}: ${fmtNum(pSol, 0)} W · ${this._t('eng_self')}: ${fmtNum(selfPct, 1)}%`;
+      this._$('eg-sol-s1').textContent = Number.isFinite(selfPct)
+        ? `${this._t('eng_sol')}: ${fmtNum(pSol, 0)} W · ${this._t('eng_self')}: ${fmtNum(selfPct, 1)}%`
+        : `${this._t('eng_sol')}: ${fmtNum(pSol, 0)} W`;
       this._$('eg-sol-s2').textContent = `${this._t('eng_yr_imp')}: ${fmtNum(yrImp, 2)} kWh`;
     } else {
       const eImp = this._num(m.e_imp), eExp = this._num(m.e_exp);
