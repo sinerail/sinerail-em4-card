@@ -1558,8 +1558,9 @@ class SineRailEm4Card extends HTMLElement {
       this._$('cc-m1v-' + i).textContent = Number.isFinite(u[i]) ? `${u[i].toFixed(2)} V` : '—';
       this._$('cc-m2v-' + i).textContent = Number.isFinite(cur[i]) ? `${cur[i].toFixed(3)} A` : '—';
       if (Number.isFinite(pf[i])) {
+        const noLoad = Math.abs(pf[i]) < 0.001 && (!Number.isFinite(cur[i]) || Math.abs(cur[i]) < 0.05);
         const clamped = Math.max(-1, Math.min(1, Math.abs(pf[i])));
-        const ang = Math.acos(clamped) * 180 / Math.PI;
+        const ang = noLoad ? 0 : (Math.acos(clamped) * 180 / Math.PI);
         this._$('cc-m3v-' + i).textContent = `${fmtSigned(pf[i], 3)} · ${ang.toFixed(0)}°`;
       } else {
         this._$('cc-m3v-' + i).textContent = '—';
