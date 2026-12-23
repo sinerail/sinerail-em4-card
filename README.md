@@ -8,6 +8,8 @@
 
 Official zero-dependency Lovelace card for the **SineRail EM4-PoE** DIN35 3-Phase PoE Smart Energy Meter. Brings the precision power analyzer telemetry cockpit, IEC vector phasor diagram, and 7-point electrical alert center natively into Home Assistant.
 
+> **Using Home Assistant 2026.3+?** Install the official **[SineRail integration](https://github.com/sinerail/sinerail-homeassistant)** instead — it connects directly over local HTTP (no MQTT broker needed) and **bundles this Cockpit card automatically** with zero manual resource setup. Use this standalone `sinerail-em4-card` repository only if you connect via **MQTT Discovery** or run **legacy Home Assistant (< 2026.3)**.
+
 ## Preview
 
 | Dark Theme | Light Theme |
@@ -16,7 +18,7 @@ Official zero-dependency Lovelace card for the **SineRail EM4-PoE** DIN35 3-Phas
 
 ## Key Features
 
-- **Zero-Config Device Binding**: Pick your SineRail EM4-PoE device from a dropdown in the visual editor. All 40 telemetry, alarm, event, diagnostic, and maintenance entities bind automatically via immutable MQTT `unique_id` (resilient to custom channel names) with graceful suffix fallback.
+- **Zero-Config Device Binding**: Pick your SineRail EM4-PoE device from a dropdown in the visual editor. All telemetry, billing, demand, alarm, event, diagnostic, and maintenance entities bind automatically from either the official **Local HTTP** integration or **MQTT Discovery** (resilient to custom channel names, with `[Local HTTP]` / `[MQTT]` source labels).
 - **Live Power Oscilloscope**: Real-time rolling power waveform with `Total` (bidirectional Import/Export fill) and `Per-Phase` views, automatic 10-minute History API backfill on load, true elapsed time-span axis ticks (`-10m`, `-5m`, `-60s`, `LIVE`), and a 3-phase load balance bar.
 - **IEC Vector Phasor Analyzer**: CCW positive-sequence phasor diagram (`Ua=0°`, `Ub=-120°`, `Uc=+120°`), CW lagging current vectors (`arccos(|PF|)`, automatically flipped 180° during solar export), phase-loss dimming, 3-phase voltage unbalance %, and line-to-line voltages (`UAB` / `UBC` / `UCA`).
 - **7-Point Electrical Alert Center**: Built-in `Telemetry | Alerts` header tabs (or `combined` / `alerts_only` layouts) covering all 7 on-board Core-1 monitors (`Grid Outage`, `Phase Loss`, `Voltage Out of Range`, `Unbalance / Neutral High`, `Overload`, `Wiring / Sense Fault`, `Device AFE Fault`), latest `electrical_alarm_event` details, hardware diagnostics, and one-click remote maintenance (`Clear Energy`, `Reset AFE`, `Reboot Meter`).
@@ -77,7 +79,7 @@ type: custom:sinerail-em4-card
 device_id: ""               # Optional: leave blank to auto-detect the first SineRail EM4-PoE
 title: "Main Panel EM4-PoE" # Optional: custom header title
 theme: auto                 # auto | light | dark
-view_mode: tabs             # tabs | combined | alerts_only
+view_mode: tabs             # tabs | combined | telemetry_only | energy_only | alerts_only | compact
 language: auto              # auto | en | de | fr | es | ko | ja | zh-CN | zh-TW
 show_header: true
 show_alerts: true
